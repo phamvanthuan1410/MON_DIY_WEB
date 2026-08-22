@@ -1,151 +1,456 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Samsung Dex</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <style>
+<title>Samsung DeX Box | MON DIY</title>
+<meta name="description" content="Samsung DeX Box do MON DIY thiết kế và phát triển. Giải pháp kết nối điện thoại Samsung với màn hình và các thiết bị ngoại vi.">
+<meta name="theme-color" content="#07111f">
 
-        *{
-            box-sizing:border-box;
-        }
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
 
-        body{
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #111;
-            color: white;
-            line-height: 1.6;
-        }
+html{scroll-behavior:smooth}
 
-        img,
-        video{
-            width:100%;
-            height:auto;
-            border-radius:15px;
-        }
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:#07111f;
+    color:#fff;
+    line-height:1.6;
+}
 
-        header{
-            background: #1e1e1e;
-            padding: 40px 20px;
-            text-align: center;
-        }
+img,video{
+    width:100%;
+    height:auto;
+    display:block;
+    border-radius:16px;
+}
 
-        header h1{
-            margin: 0;
-            font-size: 40px;
-            color:#4da6ff;
-        }
+a{color:inherit}
 
-        .container{
-            max-width: 1000px;
-            margin: auto;
-            padding: 30px 20px;
-        }
+header{
+    background:rgba(7,17,31,.95);
+    backdrop-filter:blur(12px);
+    padding:12px 5%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:100;
+    border-bottom:1px solid #18314f;
+}
 
-        .section{
-            background: #1c1c1c;
-            padding: 25px;
-            margin-bottom: 25px;
-            border-radius: 15px;
-        }
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    text-decoration:none;
+}
 
-        .section h2{
-            margin-top: 0;
-            color: #4da6ff;
-        }
+.logo img{
+    width:46px;
+    height:46px;
+    border-radius:50%;
+}
 
-        ul,
-        ol{
-            padding-left: 20px;
-        }
+.logo h1{
+    font-size:24px;
+    color:#33b5ff;
+}
 
-        li{
-            margin-bottom: 10px;
-        }
+nav{
+    display:flex;
+    gap:22px;
+}
 
-        .back-btn{
-            display: inline-block;
-            margin-top: 20px;
-            padding: 12px 20px;
-            background: #4da6ff;
-            color: white;
-            text-decoration: none;
-            border-radius: 10px;
-        }
+nav a{
+    text-decoration:none;
+    font-weight:600;
+    transition:.25s;
+}
 
-        .back-btn:hover{
-            background: #3391ee;
-        }
+nav a:hover{
+    color:#4cc9ff;
+}
 
-        @media (max-width:768px){
+.hero{
+    min-height:62vh;
+    background:
+        linear-gradient(135deg,rgba(0,0,0,.72),rgba(0,40,75,.65)),
+        url("../mondiy_wallpaper.jpg") center/cover;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:70px 20px;
+}
 
-            header h1{
-                font-size:30px;
-            }
+.badge{
+    display:inline-block;
+    padding:7px 15px;
+    border:1px solid rgba(76,201,255,.45);
+    border-radius:999px;
+    background:rgba(0,153,255,.1);
+    color:#9cddff;
+    font-size:14px;
+    margin-bottom:18px;
+}
 
-            .section{
-                padding:18px;
-            }
+.hero h2{
+    font-size:clamp(40px,7vw,68px);
+    line-height:1.05;
+    color:#4cc9ff;
+    margin-bottom:18px;
+}
 
-            .container{
-                padding:20px 15px;
-            }
+.hero p{
+    max-width:750px;
+    font-size:clamp(17px,2.2vw,21px);
+    color:#e8f5ff;
+}
 
-        }
+.hero-actions{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+    justify-content:center;
+    margin-top:28px;
+}
 
-    </style>
+.btn{
+    display:inline-block;
+    padding:13px 27px;
+    border-radius:10px;
+    text-decoration:none;
+    font-size:16px;
+    font-weight:700;
+    border:1px solid #0099ff;
+    transition:.25s;
+}
+
+.btn-primary{
+    background:#0099ff;
+    color:#fff;
+}
+
+.btn-primary:hover{
+    background:#0077cc;
+    transform:translateY(-2px);
+}
+
+.btn-secondary{
+    background:rgba(7,17,31,.55);
+    border-color:#3c607d;
+}
+
+.btn-secondary:hover{
+    border-color:#4cc9ff;
+    color:#4cc9ff;
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+    padding:70px 20px;
+}
+
+.section{
+    margin-bottom:30px;
+    padding:32px;
+    border-radius:20px;
+    background:#0d1b2e;
+    border:1px solid #18314f;
+}
+
+.section h2{
+    color:#4cc9ff;
+    font-size:30px;
+    margin-bottom:20px;
+}
+
+.intro{
+    display:grid;
+    grid-template-columns:1.1fr .9fr;
+    gap:30px;
+    align-items:center;
+}
+
+.intro-text p{
+    color:#c7d5e0;
+    font-size:17px;
+    margin-bottom:18px;
+}
+
+.feature-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+    margin-top:25px;
+}
+
+.feature{
+    padding:20px;
+    border-radius:15px;
+    background:#091727;
+    border:1px solid #18314f;
+}
+
+.feature h3{
+    color:#4cc9ff;
+    margin-bottom:7px;
+}
+
+.feature p{
+    color:#b8c8d5;
+    font-size:14px;
+}
+
+video{
+    background:#000;
+}
+
+ol,ul{
+    padding-left:22px;
+}
+
+li{
+    margin-bottom:10px;
+    color:#c7d5e0;
+}
+
+.parts{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+    list-style:none;
+    padding:0;
+}
+
+.parts li{
+    margin:0;
+    padding:15px;
+    border-radius:12px;
+    background:#091727;
+    border:1px solid #18314f;
+}
+
+.cta{
+    text-align:center;
+    padding:45px 25px;
+    background:linear-gradient(135deg,#0d1b2e,#08233b);
+}
+
+.cta p{
+    color:#c7d5e0;
+    max-width:650px;
+    margin:0 auto 22px;
+}
+
+footer{
+    background:#050b14;
+    text-align:center;
+    padding:30px 20px;
+    border-top:1px solid #18314f;
+}
+
+footer p{
+    color:#91a6b8;
+}
+
+.small{
+    font-size:13px;
+    margin-top:5px;
+}
+
+@media(max-width:768px){
+    header{
+        flex-direction:column;
+        gap:10px;
+        padding:10px 18px;
+    }
+
+    .logo h1{font-size:22px}
+    .logo img{width:42px;height:42px}
+
+    nav{
+        gap:14px;
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    nav a{font-size:14px}
+
+    .hero{
+        min-height:65vh;
+        padding:55px 20px;
+    }
+
+    .container{
+        padding:45px 15px;
+    }
+
+    .section{
+        padding:22px;
+    }
+
+    .intro{
+        grid-template-columns:1fr;
+    }
+
+    .feature-grid,
+    .parts{
+        grid-template-columns:1fr;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <header>
-        <h1>Samsung Dex</h1>
-        <p>Thiết kế và phát triển box Samsung Dex theo yêu cầu</p>
-    </header>
+<header>
+    <a class="logo" href="../" aria-label="MON DIY - Trang chủ">
+        <img src="../mondiylogo.jpg" alt="Logo MON DIY">
+        <h1>MON DIY</h1>
+    </a>
 
-    <div class="container">
+    <nav aria-label="Điều hướng">
+        <a href="../">Trang chủ</a>
+        <a href="#gioi-thieu">Giới thiệu</a>
+        <a href="#video">Video</a>
+        <a href="#linh-kien">Linh kiện</a>
+        <a href="#lien-he">Liên hệ</a>
+    </nav>
+</header>
 
-        <div class="section">
-            <h2>Video demo Samsung Dex</h2>
+<main>
 
-            <video controls>
-                <source src="BoxSamsungDexV1.mp4" type="video/mp4">
-                Trình duyệt không hỗ trợ video.
-            </video>
+<section class="hero">
+    <span class="badge">MON DIY • SAMSUNG DeX</span>
+    <h2>Samsung DeX Box</h2>
+    <p>
+        Thiết kế và phát triển box Samsung DeX theo yêu cầu,
+        hướng đến một giải pháp nhỏ gọn và thực tế.
+    </p>
+
+    <div class="hero-actions">
+        <a class="btn btn-primary" href="#video">Xem video demo</a>
+        <a class="btn btn-secondary" href="#lien-he">Liên hệ MON DIY</a>
+    </div>
+</section>
+
+<div class="container">
+
+<section class="section intro" id="gioi-thieu">
+    <div class="intro-text">
+        <h2>Samsung DeX Box của MON DIY</h2>
+        <p>
+            Đây là dự án Samsung DeX được MON DIY thiết kế và phát triển,
+            kết hợp các thành phần phần cứng cần thiết để kết nối điện thoại
+            Samsung với màn hình và các thiết bị ngoại vi.
+        </p>
+        <p>
+            Trang này giới thiệu quá trình, thành phần và video demo của dự án.
+        </p>
+    </div>
+
+    <div>
+        <img src="../SamsungDex.jpg" alt="Samsung DeX Box - MON DIY">
+    </div>
+</section>
+
+<section class="section">
+    <h2>Điểm nổi bật</h2>
+
+    <div class="feature-grid">
+        <div class="feature">
+            <h3>USB-C</h3>
+            <p>Kết nối với điện thoại Samsung thông qua cổng USB-C.</p>
         </div>
 
-        <div class="section">
-            <h2>Hướng dẫn làm Samsung Dex</h2>
-
-            <ol>
-                <li>Chuẩn bị bo mạch và cổng USB-C.</li>
-                <li>Kết nối HDMI để xuất hình ảnh.</li>
-                <li>Kết nối USB cho chuột và bàn phím.</li>
-                <li>Cấp nguồn ổn định cho hệ thống.</li>
-                <li>Kiểm tra Samsung Dex trên điện thoại Samsung.</li>
-            </ol>
+        <div class="feature">
+            <h3>HDMI</h3>
+            <p>Kết nối màn hình để sử dụng Samsung DeX.</p>
         </div>
 
-        <div class="section">
-            <h2>Nguyên liệu làm Samsung Dex</h2>
-
-            <ul>
-                <li>Hub USB-C</li>
-                <li>Cổng HDMI</li>
-                <li>Bo mạch chuyển đổi</li>
-                <li>Vỏ in 3D</li>
-                <li>Dây USB-C</li>
-                <li>Nguồn cấp 5V</li>
-            </ul>
+        <div class="feature">
+            <h3>Thiết kế DIY</h3>
+            <p>Vỏ và giải pháp phần cứng được phát triển theo hướng tùy biến.</p>
         </div>
+    </div>
+</section>
 
-        <a href="/" class="back-btn">
-            ← Quay lại trang chủ
+<section class="section" id="video">
+    <h2>Video demo Samsung DeX</h2>
+
+    <video controls preload="metadata">
+        <source src="BoxSamsungDexV1.mp4" type="video/mp4">
+        Trình duyệt không hỗ trợ video.
+    </video>
+</section>
+
+<section class="section">
+    <h2>Hướng dẫn làm Samsung DeX</h2>
+
+    <ol>
+        <li>Chuẩn bị bo mạch và cổng USB-C.</li>
+        <li>Kết nối HDMI để xuất hình ảnh.</li>
+        <li>Kết nối USB cho chuột và bàn phím.</li>
+        <li>Cấp nguồn ổn định cho hệ thống.</li>
+        <li>Kiểm tra Samsung DeX trên điện thoại Samsung.</li>
+    </ol>
+</section>
+
+<section class="section" id="linh-kien">
+    <h2>Nguyên liệu làm Samsung DeX</h2>
+
+    <ul class="parts">
+        <li>Hub USB-C</li>
+        <li>Cổng HDMI</li>
+        <li>Bo mạch chuyển đổi</li>
+        <li>Vỏ in 3D</li>
+        <li>Dây USB-C</li>
+        <li>Nguồn cấp 5V</li>
+    </ul>
+</section>
+
+<section class="section cta" id="lien-he">
+    <h2>Bạn quan tâm đến Samsung DeX Box?</h2>
+    <p>
+        Liên hệ MON DIY để trao đổi về dự án, sản phẩm
+        hoặc nhu cầu thiết kế theo yêu cầu.
+    </p>
+
+    <div class="hero-actions">
+        <a class="btn btn-primary"
+           href="https://www.facebook.com/thuan.pham.1997"
+           target="_blank"
+           rel="noopener">
+            Facebook
         </a>
 
+        <a class="btn btn-primary"
+           href="https://zalo.me"
+           target="_blank"
+           rel="noopener">
+            Zalo
+        </a>
+
+        <a class="btn btn-secondary" href="../">
+            ← Về MON DIY
+        </a>
     </div>
+</section>
+
+</div>
+</main>
+
+<footer>
+    <p>© 2026 MON DIY - Chế tạo điện tử sáng tạo</p>
+    <p class="small">Technology • Electronics • DIY • IoT</p>
+</footer>
 
 </body>
 </html>
