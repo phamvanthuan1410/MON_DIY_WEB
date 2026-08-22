@@ -4,338 +4,272 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>MON DIY</title>
+<title>MON DIY | Điện tử, DIY, IoT & Samsung DeX</title>
+<meta name="description" content="MON DIY - Chia sẻ công nghệ, điện tử, chế tạo DIY, ESP32, IoT, Samsung DeX và các giải pháp sáng tạo.">
+<meta name="theme-color" content="#07111f">
 
 <style>
-
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
-
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
-    font-family:Arial, Helvetica, sans-serif;
+    font-family:Arial,Helvetica,sans-serif;
     background:#07111f;
-    color:white;
+    color:#fff;
+    line-height:1.6;
 }
-
-img{
-    max-width:100%;
-    height:auto;
-}
-
-/* HEADER */
+a{color:inherit}
+img{max-width:100%;height:auto;display:block}
 
 header{
-    background:#0b1728;
-    padding:15px 40px;
+    background:rgba(7,17,31,.94);
+    backdrop-filter:blur(12px);
+    padding:12px 5%;
     display:flex;
     justify-content:space-between;
     align-items:center;
     position:sticky;
     top:0;
     z-index:100;
-    border-bottom:1px solid #123;
+    border-bottom:1px solid #18314f;
 }
-
-.logo{
-    display:flex;
-    align-items:center;
-    gap:10px;
-}
-
-.logo img{
-    width:50px;
-    height:50px;
-    border-radius:50%;
-}
-
-.logo h1{
-    font-size:28px;
-    color:#33b5ff;
-}
-
-nav a{
-    color:white;
-    text-decoration:none;
-    margin-left:20px;
-    transition:0.3s;
-}
-
-nav a:hover{
-    color:#33b5ff;
-}
-
-/* HERO */
+.logo{display:flex;align-items:center;gap:10px}
+.logo img{width:48px;height:48px;border-radius:50%}
+.logo h1{font-size:25px;color:#33b5ff}
+nav{display:flex;gap:24px}
+nav a{text-decoration:none;color:#fff;font-weight:600;transition:.25s}
+nav a:hover,nav a.active{color:#4cc9ff}
 
 .hero{
-    min-height:90vh;
+    min-height:88vh;
     background:
-    linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)),
-    url("mondiy_wallpaper.jpg");
-    
-    background-size:cover;
-    background-position:center;
-
+      linear-gradient(135deg,rgba(0,0,0,.72),rgba(0,40,75,.62)),
+      url("mondiy_wallpaper.jpg") center/cover;
     display:flex;
     flex-direction:column;
     justify-content:center;
     align-items:center;
-
     text-align:center;
-    padding:20px;
+    padding:60px 20px;
 }
-
+.hero .badge{
+    display:inline-block;
+    padding:7px 15px;
+    border:1px solid rgba(76,201,255,.45);
+    border-radius:999px;
+    background:rgba(0,153,255,.1);
+    color:#9cddff;
+    font-size:14px;
+    margin-bottom:18px;
+}
 .hero h2{
-    font-size:60px;
+    font-size:clamp(42px,7vw,72px);
+    line-height:1.05;
     margin-bottom:20px;
     color:#4cc9ff;
+    text-shadow:0 0 30px rgba(76,201,255,.2);
 }
-
 .hero p{
-    max-width:700px;
-    font-size:20px;
-    line-height:1.6;
+    max-width:760px;
+    font-size:clamp(17px,2.2vw,21px);
+    color:#e8f5ff;
 }
-
-.hero button{
-    margin-top:30px;
-    padding:15px 40px;
-    border:none;
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:30px}
+.btn{
+    display:inline-block;
+    padding:13px 28px;
     border-radius:10px;
-    background:#0099ff;
-    color:white;
-    font-size:18px;
-    cursor:pointer;
-    transition:0.3s;
+    text-decoration:none;
+    font-size:17px;
+    font-weight:700;
+    border:1px solid #0099ff;
+    transition:.25s;
 }
+.btn-primary{background:#0099ff;color:#fff}
+.btn-primary:hover{background:#0077cc;transform:translateY(-2px)}
+.btn-secondary{background:rgba(7,17,31,.55);color:#fff;border-color:#3c607d}
+.btn-secondary:hover{border-color:#4cc9ff;color:#4cc9ff}
 
-.hero button:hover{
-    background:#0077cc;
-}
-
-/* SECTION */
-
-.section{
-    padding:80px 30px;
-}
-
-.section-title{
-    text-align:center;
-    margin-bottom:50px;
-}
-
-.section-title h2{
-    font-size:40px;
-    color:#4cc9ff;
-}
-
-/* CARDS */
+.section{padding:80px 6%;scroll-margin-top:80px}
+.section.alt{background:#091727}
+.section-title{text-align:center;margin-bottom:45px}
+.section-title h2{font-size:clamp(30px,4vw,42px);color:#4cc9ff;margin-bottom:10px}
+.section-title p{max-width:680px;margin:auto;color:#a9bfd2}
 
 .cards{
     display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-    gap:25px;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:24px;
+    max-width:1150px;
+    margin:auto;
 }
-
-.card-link{
-    text-decoration:none;
-    color:inherit;
-}
-
+.card-link{text-decoration:none}
 .card{
-    background:#0d1b2e;
-    padding:25px;
-    border-radius:20px;
-    transition:0.3s;
+    background:linear-gradient(180deg,#0d1b2e,#0a1728);
+    padding:22px;
+    border-radius:18px;
     border:1px solid #18314f;
     height:100%;
+    transition:.3s;
 }
+.card:hover{transform:translateY(-7px);border-color:#33b5ff;box-shadow:0 12px 35px rgba(0,0,0,.25)}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:13px;margin-bottom:18px}
+.card h3{margin-bottom:8px;color:#4cc9ff;font-size:21px}
+.card p{color:#c7d5e0}
 
-.card:hover{
-    transform:translateY(-8px);
-    border-color:#33b5ff;
+.about{
+    max-width:950px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px;
 }
-
-.card img{
-    width:100%;
-    border-radius:15px;
-    margin-bottom:15px;
+.about-box{
+    padding:28px;
+    border:1px solid #18314f;
+    border-radius:18px;
+    background:#0d1b2e;
 }
+.about-box h3{color:#4cc9ff;margin-bottom:10px}
 
-.card h3{
-    margin-bottom:10px;
-    color:#4cc9ff;
-}
-
-.card p{
-    opacity:0.9;
-    line-height:1.6;
-}
-
-/* CONTACT */
-
-.contact{
-    text-align:center;
-}
-
+.contact{text-align:center}
+.contact-buttons{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
 .contact a{
     display:inline-block;
-    margin:10px;
-    padding:15px 25px;
+    padding:13px 24px;
     border-radius:10px;
     text-decoration:none;
-    color:white;
+    color:#fff;
     background:#0099ff;
-    transition:0.3s;
+    transition:.25s;
 }
-
-.contact a:hover{
-    background:#0077cc;
-}
-
-/* FOOTER */
+.contact a:hover{background:#0077cc;transform:translateY(-2px)}
 
 footer{
     background:#050b14;
     text-align:center;
-    padding:30px;
-    margin-top:50px;
-    border-top:1px solid #123;
+    padding:30px 20px;
+    border-top:1px solid #18314f;
 }
+footer p{color:#91a6b8}
+footer .small{font-size:13px;margin-top:5px}
 
-/* MOBILE */
-
-@media (max-width:768px){
-
-    header{
-        flex-direction:column;
-        gap:15px;
-        padding:20px;
-    }
-
-    nav{
-        display:flex;
-        flex-wrap:wrap;
-        justify-content:center;
-        gap:10px;
-    }
-
-    nav a{
-        margin-left:0;
-    }
-
-    .hero h2{
-        font-size:40px;
-    }
-
-    .hero p{
-        font-size:16px;
-    }
-
-    .hero button{
-        width:100%;
-        max-width:250px;
-    }
-
-    .section{
-        padding:50px 20px;
-    }
-
-    .section-title h2{
-        font-size:30px;
-    }
-
+@media(max-width:768px){
+    header{padding:10px 18px;flex-direction:column;gap:10px}
+    .logo h1{font-size:22px}
+    .logo img{width:42px;height:42px}
+    nav{gap:14px;justify-content:center;flex-wrap:wrap}
+    nav a{font-size:14px}
+    .hero{min-height:82vh}
+    .section{padding:60px 20px}
+    .about{grid-template-columns:1fr}
 }
-
 </style>
 </head>
 
 <body>
 
 <header>
+    <a class="logo" href="#trang-chu" aria-label="MON DIY - Trang chủ">
+        <img src="mondiylogo.jpg" alt="Logo MON DIY">
+        <h1>MON DIY</h1>
+    </a>
 
-<div class="logo">
-    <img src="mondiylogo.jpg">
-    <h1>MON DIY</h1>
-</div>
-
-<nav>
-    <a href="#">Trang chủ</a>
-    <a href="#">Dịch vụ</a>
-    <a href="#">Sản phẩm</a>
-    <a href="#">Liên hệ</a>
-</nav>
-
+    <nav aria-label="Điều hướng chính">
+        <a href="#trang-chu">Trang chủ</a>
+        <a href="#dich-vu">Dịch vụ</a>
+        <a href="#gioi-thieu">Giới thiệu</a>
+        <a href="#lien-he">Liên hệ</a>
+    </nav>
 </header>
 
-<section class="hero">
+<main>
 
-<h2>MON DIY</h2>
+<section class="hero" id="trang-chu">
+    <span class="badge">CÔNG NGHỆ • ĐIỆN TỬ • DIY</span>
+    <h2>MON DIY</h2>
+    <p>
+        Chia sẻ công nghệ, điện tử, chế tạo DIY, phần mềm và
+        các giải pháp sáng tạo thực tế.
+    </p>
 
-<p>
-Chuyên chia sẻ công nghệ, điện tử, chế tạo DIY, phần mềm và giải pháp sáng tạo.
-</p>
-
-<button>Xem ngay</button>
-
-</section>
-
-<section class="section">
-
-<div class="section-title">
-    <h2>Dịch vụ nổi bật</h2>
-</div>
-
-<div class="cards">
-
-<a href="samsungdex/" class="card-link">
-    <div class="card">
-        <img src="SamsungDex.jpg">
-        <h3>Samsung Dex</h3>
-        <p>
-            Thiết kế và phát triển box Samsung Dex theo yêu cầu.
-        </p>
+    <div class="hero-actions">
+        <a class="btn btn-primary" href="#dich-vu">Khám phá dịch vụ</a>
+        <a class="btn btn-secondary" href="#lien-he">Kết nối với MON DIY</a>
     </div>
-</a>
-
-<div class="card">
-    <img src="IOT.jpg">
-    <h3>ESP32 - IoT</h3>
-    <p>
-        Lập trình ESP32, điều khiển thiết bị qua WiFi, IOT.
-    </p>
-</div>
-
-<div class="card">
-    <img src="3Dlogo.jpg">
-    <h3>In 3D</h3>
-    <p>
-        Thiết kế mô hình và hỗ trợ in 3D sáng tạo.
-    </p>
-</div>
-
-</div>
-
 </section>
 
-<section class="section contact">
+<section class="section" id="dich-vu">
+    <div class="section-title">
+        <h2>Dịch vụ nổi bật</h2>
+        <p>Những lĩnh vực MON DIY đang tập trung phát triển và chia sẻ.</p>
+    </div>
 
-<div class="section-title">
-    <h2>Kết nối với MON DIY</h2>
-</div>
+    <div class="cards">
+        <a href="samsungdex/" class="card-link">
+            <div class="card">
+                <img src="SamsungDex.jpg" alt="Samsung DeX">
+                <h3>Samsung DeX</h3>
+                <p>Thiết kế và phát triển box Samsung DeX theo yêu cầu, hướng đến giải pháp sử dụng thực tế.</p>
+            </div>
+        </a>
 
-<a href="https://www.facebook.com/thuan.pham.1997">Facebook</a>
-<a href="https://zalo.me">Zalo</a>
-<a href="https://youtube.com">YouTube</a>
+        <div class="card">
+            <img src="IOT.jpg" alt="ESP32 và IoT">
+            <h3>ESP32 - IoT</h3>
+            <p>Lập trình ESP32, điều khiển thiết bị qua WiFi và xây dựng các giải pháp IoT.</p>
+        </div>
 
+        <div class="card">
+            <img src="3Dlogo.jpg" alt="Thiết kế và in 3D">
+            <h3>Thiết kế & In 3D</h3>
+            <p>Thiết kế mô hình, vỏ thiết bị và hỗ trợ các sản phẩm 3D phục vụ dự án DIY.</p>
+        </div>
+    </div>
 </section>
+
+<section class="section alt" id="gioi-thieu">
+    <div class="section-title">
+        <h2>Về MON DIY</h2>
+        <p>Tập trung vào những sản phẩm và giải pháp công nghệ có tính ứng dụng.</p>
+    </div>
+
+    <div class="about">
+        <div class="about-box">
+            <h3>Điện tử & DIY</h3>
+            <p>
+                Từ mạch điện tử, nguồn, USB-C đến các dự án chế tạo,
+                MON DIY hướng đến những giải pháp nhỏ gọn, thực tế và dễ ứng dụng.
+            </p>
+        </div>
+
+        <div class="about-box">
+            <h3>Công nghệ & Phần mềm</h3>
+            <p>
+                Kết hợp phần cứng với phần mềm, IoT và các nền tảng điều khiển
+                để tạo ra những sản phẩm phù hợp với nhu cầu thực tế.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="section contact" id="lien-he">
+    <div class="section-title">
+        <h2>Kết nối với MON DIY</h2>
+        <p>Theo dõi các dự án, sản phẩm và nội dung mới của MON DIY.</p>
+    </div>
+
+    <div class="contact-buttons">
+        <a href="https://www.facebook.com/thuan.pham.1997" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://zalo.me" target="_blank" rel="noopener">Zalo</a>
+        <a href="https://youtube.com" target="_blank" rel="noopener">YouTube</a>
+    </div>
+</section>
+
+</main>
 
 <footer>
-
-<p>© 2026 MON DIY - Chế tạo điện tử sáng tạo</p>
-
+    <p>© 2026 MON DIY - Chế tạo điện tử sáng tạo</p>
+    <p class="small">Technology • Electronics • DIY • IoT</p>
 </footer>
 
 </body>
