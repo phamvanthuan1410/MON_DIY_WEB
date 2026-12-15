@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bảng tính tiền vay mua nhà linh hoạt & dự toán ngân sách</title>
+    <style>
+        :root {
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --border: #e2e8f0;
+            --ink: #0f172a;
+            --muted: #64748b;
+            --brand: #0f766e;
+            --brand-light: #f0fdfa;
+            --accent: #f59e0b;
+            --accent-light: #fef3c7;
+            --radius: 12px;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --space-1: 4px;
+            --space-2: 8px;
+            --space-3: 12px;
+            --space-4: 16px;
+            --space-5: 24px;
+            --space-6: 32px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: var(--font);
+            background-color: var(--bg);
+            color: var(--ink);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container { max-width: 1280px; margin: 0 auto; padding: var(--space-6); }
+
+        header {
+            margin-bottom: var(--space-6);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: var(--space-4);
+            border-bottom: 2px solid var(--border);
+            padding-bottom: var(--space-4);
+        }
+
+        .header-title h1 { font-size: 24px; font-weight: 800; color: var(--brand); }
+        .header-title p { color: var(--muted); font-size: 14px; }
+
+        .btn {
+            padding: 8px 14px;
+            border-radius: 8px;
+            border: 1.5px solid var(--border);
+            background: var(--surface);
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--ink);
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .btn:hover { border-color: var(--brand); color: var(--brand); }
+
+        .app-grid {
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: var(--space-6);
+            align-items: start;
+        }
+
+        @media (max-width: 1024px) {
+            .app-grid { grid-template-columns: 1fr; }
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: var(--space-5);
+            margin-bottom: var(--space-6);
+        }
+
+        .card-title {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: var(--space-4);
+            border-bottom: 1px solid var(--border);
+            padding-bottom: var(--space-2);
+        }
+
+        .group-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--brand);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin: var(--space-4) 0 var(--space-2);
+        }
+        .group-title:first-of-type { margin-top: 0; }
+
+        .form-group { margin-bottom: var(--space-3); }
+
+        .form-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: var(--space-1);
+        }
+
+        .input-wrapper { position: relative; display: flex; align-items: center; }
+
+        .form-input {
+            width: 100%;
+            padding: 9px 56px 9px 12px;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            color: var(--ink);
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .form-input:focus { border-color: var(--brand); }
+
+        .input-unit {
+            position: absolute;
+            right: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--muted);
+            pointer-events: none;
+        }
+
+        .hint {
+            font-size: 12px;
+            color: var(--brand);
+            font-weight: 600;
+            margin-top: 3px;
+            min-height: 16px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--space-4);
+            margin-bottom: var(--space-5);
+        }
+
+        .stat-card {
+            background: var(--brand-light);
+            border: 1px solid #ccfbf1;
+            border-radius: var(--radius);
+            padding: var(--space-4);
+        }
+        .stat-card.accent { background: var(--accent-light); border-color: #fde68a; }
+        .stat-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .stat-value { font-size: 18px; font-weight: 800; margin-top: 2px; word-break: break-word; }
+        .stat-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+        .feasibility-banner {
+            padding: var(--space-3) var(--space-4);
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: var(--space-5);
+            border: 1px solid;
+        }
+        .feasibility-banner.safe { background: #f0fdf4; border-color: #bbf7d0; color: #166534; }
+        .feasibility-banner.warning { background: #fffbeb; border-color: #fde68a; color: #854d0e; }
+        .feasibility-banner.danger { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+        .feasibility-banner ul { padding-left: 18px; font-weight: 500; margin-top: 4px; }
+
+        .budget-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--space-3);
+        }
+        .budget-box {
+            background: #f8fafc;
+            padding: var(--space-2) var(--space-3);
+            border-radius: 8px;
+            border: 1px dashed var(--border);
+        }
+        .budget-label { font-size: 11px; color: var(--muted); font-weight: 600; }
+        .budget-val { font-size: 14px; font-weight: 700; }
+        .budget-val.neg { color: #b91c1c; }
+        .budget-sub { font-size: 11px; color: var(--muted); }
+
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: var(--space-2);
+            margin-bottom: var(--space-4);
+        }
+        .results-header .card-title { border: none; margin: 0; padding: 0; }
+
+        .tabs {
+            display: flex;
+            gap: var(--space-1);
+            background: #f1f5f9;
+            padding: 4px;
+            border-radius: 8px;
+        }
+        .tab-btn {
+            padding: 6px 14px;
+            border-radius: 6px;
+            border: none;
+            background: transparent;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--muted);
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .tab-btn.active { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgb(0 0 0 / 0.05); }
+
+        .table-container {
+            overflow: auto;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            max-height: 520px;
+        }
+
+        table { width: 100%; border-collapse: collapse; text-align: right; font-size: 13px; }
+        thead { position: sticky; top: 0; background: #f8fafc; z-index: 1; }
+        th {
+            padding: 10px 12px;
+            font-weight: 700;
+            border-bottom: 1.5px solid var(--border);
+            white-space: nowrap;
+            text-align: right;
+        }
+        td {
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+        th:first-child, td:first-child { text-align: left; }
+        tr:hover { background: #f8fafc; }
+        tr.row-float td { background: #fffbeb; }
+        tr.row-prepay td.prepay { color: var(--brand); font-weight: 700; }
+        tr.row-negative td.surplus { color: #b91c1c; font-weight: 700; }
+        tr.row-high td.dti { color: #b45309; font-weight: 700; }
+
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 9999px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        .badge-fixed { background: var(--brand-light); color: var(--brand); }
+        .badge-float { background: var(--accent-light); color: #b45309; }
+
+        .empty-row { text-align: center; color: var(--muted); padding: var(--space-5); }
+
+        .note { font-size: 12px; color: var(--muted); margin-top: var(--space-3); }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <div class="header-title">
+            <h1>Bảng tính tiền vay mua nhà linh hoạt & dự toán ngân sách</h1>
+            <p>Tính khoản vay, lịch trả nợ, dòng tiền hàng tháng và khả năng tài chính. Mọi thông số đều có thể tùy chỉnh.</p>
+        </div>
+        <button class="btn" id="resetBtn">Đặt lại mặc định</button>
+    </header>
+
+    <div class="app-grid">
+        <!-- ============ INPUT PANEL ============ -->
+        <aside>
+            <div class="card">
+                <div class="card-title">Thông số đầu vào</div>
+
+                <div class="group-title">1. Mua nhà & tích lũy</div>
+                <div class="form-group">
+                    <label class="form-label" for="price">Giá nhà</label>
+                    <div class="input-wrapper"><input class="form-input" type="number" id="price" step="1000000"><span class="input-unit">VNĐ</span></div>
+                    <div class="hint" id="hint-price"></div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="savings">Tiền sẵn có hiện tại</label>
+                    <div class="input-wrapper"><input class="form-input" type="number" id="savings" step="1000000"><span class="input-unit">VNĐ</span></div>
+                    <div class="hint" id="hint-savings"></div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="accumMonths">Thời gian tích lũy (x)</label>
+                    <div class="input-wrapper"><input class="form-input" type="number" id="accumMonths" min="0" step="1"><span class="input-unit">tháng</span></div>
+                    <div class="hint" id="hint-accumMonths"></div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="reserve">Quỹ dự phòng giữ lại</label>
+                    <div class="input-wrapper"><input class="form-input" type="number" id="reserve" step="1000000"><span class="input-unit">VNĐ</span></div>
+                    <div class="hint" id="hint-reserve"></div>
+                </div>
+
+                <div class="group-title">2. Thu nhập & chi tiêu</div>
+                <div class="form-group">
+                    <label class="form-label" for="income">Thu nhập mỗi tháng</label>
+                    <div class="input-wrapper"><input class="form-input" type="number" id="income" step="1000000"><span class="input-unit">VNĐ</span></div>
+                    <div class="hint" id="hint-income"></div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="expense">Chi tiêu sinh hoạt mỗi tháng</label>
+                    <div class="input-wrapper"><input class="form-input" type="number" id="expense" step="500000"><span class="input-unit">VNĐ</span></div>
+                    <div class="hint" id="hint-expense"></div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="incGrowth">Thu nhập tăng mỗi năm</label>
+                    <div class="input-wrapper"><input class="form-input" type="number" id="incGrowth" step="0.5"><span class="input-unit">%/năm</span></div>
+                    <div class="hint" id="hint-incGrowth"></div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="expGrowth">Chi tiêu tăng mỗi năm</label>
+                    <div class="input-wrapper"><input class="form-input" type="number" id="expGrowth" step="0.5"><span class="input-unit">%/năm</span></div>
+                    <div class="hint" id="hint-expGrowth"></div>
+                </div>
+
+                <div class="group-title">3. Khoản vay & phí</div>
+                <div class="form-group">
+                    <label class="form-label" for="fee">Phí & thuế giao dịch</label>
+                    <div class="input-wrapper"><input class="form-input" type="number" id="fee" step="0.5"><span class="input-unit">% giá</span></div>
+                    <div class="hint" id="hint-fee"></div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="ltv">Tỷ lệ vay tối đa (LTV)</label>
+                    <div class="input-wrapper"><input class="form-input" type="number" id="ltv" step="1" min="0" max="100"><span class="input-unit">% giá</span></div>
+                    <div class="hint" id="hint-ltv"></div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="term">Thời gian vay</label>
+                    <div class="input-wrapper"><input class="form-input" type="number" id="term" min="1" step="12"><span class="input-unit">tháng</span></div>
+                    <div class="hint" id="hint-term"></div>
+                </div>
+
+                <div class="group-title">4. Lãi suất</div>
+                <div class="form-group">
+                    <label class="form-label" for="rateFixed">Lãi suất cố định</label>
+                    <div class="input-wrapper"><input class="form-input" type="number" id="rateFixed" step="0.1"><span class="input-unit">%/năm</span></div>
+                    <div class="hint" id="hint-rateFixed"></div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="fixedYears">Thời gian lãi cố định</label>
+                    <div class="input-wrapper"><input class="form-input" type="number" id="fixedYears" min="0" step="1"><span class="input-unit">năm</span></div>
+                    <div class="hint" id="hint-fixedYears"></div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="rateFloat">Lãi suất thả nổi ban đầu</label>
+                    <div class="input-wrapper"><input class="form-input" type="number" id="rateFloat" step="0.1"><span class="input-unit">%/năm</span></div>
+                    <div class="hint" id="hint-rateFloat"></div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="drift">Biến động lãi thả nổi mỗi năm</label>
+                    <div class="input-wrapper"><input class="form-input" type="number" id="drift" step="0.1"><span class="input-unit">%/năm</span></div>
+                    <div class="hint" id="hint-drift"></div>
+                </div>
+
+                <div class="group-title">5. Trả gốc theo chu kỳ (từ số dư)</div>
+                <div class="form-group">
+                    <label class="form-label" for="prepayStart">Lần trả gốc đầu tiên sau</label>
+                    <div class="input-wrapper"><input class="form-input" type="number" id="prepayStart" min="0" step="1"><span class="input-unit">năm</span></div>
+                    <div class="hint" id="hint-prepayStart"></div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="prepayInterval">Sau đó cứ mỗi</label>
+                    <div class="input-wrapper"><input class="form-input" type="number" id="prepayInterval" min="1" step="1"><span class="input-unit">năm</span></div>
+                    <div class="hint" id="hint-prepayInterval"></div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="prepayRatio">Tỷ lệ số dư được cộng vào quỹ trả gốc</label>
+                    <div class="input-wrapper"><input class="form-input" type="number" id="prepayRatio" min="0" max="100" step="5"><span class="input-unit">% dư</span></div>
+                    <div class="hint" id="hint-prepayRatio"></div>
+                </div>
+
+                <div class="group-title">6. Ngưỡng an toàn</div>
+                <div class="form-group">
+                    <label class="form-label" for="dtiMax">Trả nợ tối đa / thu nhập</label>
+                    <div class="input-wrapper"><input class="form-input" type="number" id="dtiMax" step="5" min="0" max="100"><span class="input-unit">%</span></div>
+                    <div class="hint" id="hint-dtiMax"></div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ============ RESULT PANEL ============ -->
+        <main>
+            <div class="stats-grid">
+                <div class="stat-card accent">
+                    <div class="stat-label">Số tiền cần vay</div>
+                    <div class="stat-value" id="statLoan">—</div>
+                    <div class="stat-sub" id="statLoanSub"></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Tiền tự có khi mua</div>
+                    <div class="stat-value" id="statOwn">—</div>
+                    <div class="stat-sub" id="statOwnSub"></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Trả hàng tháng (giai đoạn cố định)</div>
+                    <div class="stat-value" id="statPmt1">—</div>
+                    <div class="stat-sub" id="statPmt1Sub"></div>
+                </div>
+                <div class="stat-card accent">
+                    <div class="stat-label">Trả hàng tháng (sau cố định)</div>
+                    <div class="stat-value" id="statPmt2">—</div>
+                    <div class="stat-sub" id="statPmt2Sub"></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Tổng lãi phải trả</div>
+                    <div class="stat-value" id="statInterest">—</div>
+                    <div class="stat-sub" id="statInterestSub"></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Tổng tiền phải trả</div>
+                    <div class="stat-value" id="statTotal">—</div>
+                    <div class="stat-sub" id="statTotalSub"></div>
+                </div>
+            </div>
+
+            <div id="feasibility" class="feasibility-banner safe"></div>
+
+            <div class="card">
+                <div class="card-title">Ngân sách & tích lũy</div>
+                <div class="budget-grid" id="budgetGrid"></div>
+            </div>
+
+            <div class="card">
+                <div class="results-header">
+                    <div class="card-title">Lịch trả nợ</div>
+                    <div class="tabs">
+                        <button class="tab-btn active" data-view="year">Theo năm</button>
+                        <button class="tab-btn" data-view="month">Theo tháng</button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead id="tableHead"></thead>
+                        <tbody id="tableBody"></tbody>
+                    </table>
+                </div>
+                <p class="note">Kết quả mang tính tham khảo. Số dư = thu nhập − chi tiêu − trả ngân hàng. Số dư dương được cộng vào quỹ trả gốc; đến đúng kỳ, toàn bộ quỹ được trả vào gốc rồi quỹ được tích lũy lại cho kỳ sau. Lãi thả nổi thực tế có thể thay đổi theo ngân hàng.</p>
+            </div>
+        </main>
+    </div>
+</div>
+
+<script>
+    const DEFAULTS = {
+        price: 2000000000,
+        savings: 200000000,
+        accumMonths: 24,
+        reserve: 50000000,
+        income: 25000000,
+        expense: 15000000,
+        incGrowth: 0,
+        expGrowth: 1,
+        fee: 0,
+        ltv: 70,
+        term: 240,
+        rateFixed: 9.5,
+        fixedYears: 2,
+        rateFloat: 12.5,
+        drift: 0,
+        prepayStart: 4,
+        prepayInterval: 2,
+        prepayRatio: 80,
+        dtiMax: 50
+    };
+
+    const INPUT_IDS = Object.keys(DEFAULTS);
+    let currentView = "year";
+    let lastResult = null;
+
+    const vnd = new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 0 });
+    const fmt = n => vnd.format(Math.round(n)) + " ₫";
+    const fmtPct = n => (Math.round(n * 100) / 100).toString().replace(".", ",") + "%";
+    const num2 = x => Number(x.toFixed(2)).toString().replace(".", ",");
+
+    // Số tiền dạng chữ: 3 tỷ, 800 triệu, 50 nghìn
+    function words(n) {
+        const abs = Math.abs(n);
+        const sign = n < 0 ? "-" : "";
+        if (abs >= 1e9) return sign + num2(abs / 1e9) + " tỷ";
+        if (abs >= 1e6) return sign + num2(abs / 1e6) + " triệu";
+        if (abs >= 1e3) return sign + num2(abs / 1e3) + " nghìn";
+        return sign + num2(abs) + " đ";
+    }
+    const fmtShort = n => words(n) + " ₫";
+
+    // Số tháng dạng năm: 24 tháng = 2 năm
+    const monthsToYears = m => (m % 12 === 0 ? `${m / 12} năm` : `${num2(m / 12)} năm`);
+
+    function readInputs() {
+        const v = {};
+        INPUT_IDS.forEach(id => {
+            const raw = parseFloat(document.getElementById(id).value);
+            v[id] = isFinite(raw) ? raw : DEFAULTS[id];
+        });
+        v.accumMonths = Math.max(0, Math.floor(v.accumMonths));
+        v.term = Math.max(1, Math.floor(v.term));
+        v.fixedYears = Math.max(0, Math.floor(v.fixedYears));
+        v.prepayStart = Math.max(0, Math.floor(v.prepayStart));
+        v.prepayInterval = Math.max(1, Math.floor(v.prepayInterval));
+        v.prepayRatio = Math.min(Math.max(v.prepayRatio, 0), 100);
+        v.ltv = Math.min(Math.max(v.ltv, 0), 100);
+        v.dtiMax = Math.max(v.dtiMax, 0);
+        return v;
+    }
+
+    function setDefaults() {
+        INPUT_IDS.forEach(id => document.getElementById(id).value = DEFAULTS[id]);
+    }
+
+    // Năm (1-based) có diễn ra đợt trả gốc: năm ps+1, ps+1+k, ps+1+2k...
+    function isPaymentYear(yr, p) {
+        return yr >= p.prepayStart + 1 && (yr - p.prepayStart - 1) % p.prepayInterval === 0;
+    }
+
+    function compute(p) {
+        // --- Tích lũy & nguồn tiền mua nhà ---
+        const monthlySave = p.income - p.expense;
+        const accumulated = monthlySave * p.accumMonths;
+        const fundsAtBuy = p.savings + accumulated;
+        const availableForDown = Math.max(0, fundsAtBuy - p.reserve);
+
+        const fees = p.price * p.fee / 100;
+        const need = p.price + fees;
+        const ownUsed = Math.min(availableForDown, need);
+        const loanNeeded = need - ownUsed;
+        const maxLoan = p.price * p.ltv / 100;
+        const loan = Math.min(loanNeeded, maxLoan);
+        const shortfall = loanNeeded - loan;
+
+        // --- Lịch trả nợ ---
+        const schedule = [];
+        const years = [];
+        let balance = loan;
+        let pmt = 0;
+        let r = 0;
+        let pool = 0;          // quỹ số dư tích lũy để trả gốc
+        let firstLump = 0;     // đợt trả gốc đầu tiên
+        let firstLumpYear = 0;
+        let totalLump = 0;
+
+        if (loan > 0) {
+            for (let m = 1; m <= p.term; m++) {
+                const yr = Math.ceil(m / 12);
+                const isFixed = yr <= p.fixedYears;
+                const incomeM = p.income * Math.pow(1 + p.incGrowth / 100, yr - 1);
+                const expenseM = p.expense * Math.pow(1 + p.expGrowth / 100, yr - 1);
+                let lumpNow = 0;
+
+                if ((m - 1) % 12 === 0) {
+                    // Đầu năm: nếu là năm có đợt trả gốc thì trả toàn bộ quỹ đã tích lũy
+                    if (isPaymentYear(yr, p) && balance > 0) {
+                        const avail = Math.max(0, pool);
+                        lumpNow = Math.min(avail, balance);
+                        balance -= lumpNow;
+                        pool -= lumpNow;
+                        totalLump += lumpNow;
+                        if (lumpNow > 0 && firstLump === 0) {
+                            firstLump = lumpNow;
+                            firstLumpYear = yr;
+                        }
+                    }
+                    // Tính lại khoản trả ngân hàng theo dư nợ mới và lãi hiện tại
+                    const annualRate = Math.max(0, isFixed ? p.rateFixed : p.rateFloat + p.drift * (yr - p.fixedYears - 1));
+                    r = annualRate / 1200;
+                    const remaining = p.term - m + 1;
+                    pmt = r === 0 ? balance / remaining : balance * r / (1 - Math.pow(1 + r, -remaining));
+                    years.push({ year: yr, rate: annualRate, isFixed, pmt, prepay: 0, pay: 0, interest: 0, principal: 0, endBalance: 0, surplusSum: 0 });
+                }
+
+                // 1. Trả ngân hàng theo kỳ
+                const interest = balance * r;
+                let princReg = m === p.term ? balance : Math.max(0, pmt - interest);
+                princReg = Math.min(princReg, balance);
+                const regPay = interest + princReg;
+                balance -= princReg;
+
+                // 2. Số dư của tháng = thu nhập − chi tiêu − trả ngân hàng, cộng vào quỹ
+                const surplus = incomeM - expenseM - regPay;
+                pool += surplus * p.prepayRatio / 100;
+
+                const prepay = lumpNow;
+                const pay = regPay + prepay;
+                const principal = princReg + prepay;
+
+                schedule.push({
+                    m, yr, rate: years[years.length - 1].rate, isFixed,
+                    pay, interest, principal, prepay, regPay,
+                    income: incomeM, expense: expenseM, surplus,
+                    dti: incomeM > 0 ? regPay / incomeM * 100 : Infinity,
+                    pool: Math.max(0, pool),
+                    balance: Math.max(0, balance)
+                });
+
+                const y = years[years.length - 1];
+                y.prepay += prepay;
+                y.pay += pay;
+                y.interest += interest;
+                y.principal += principal;
+                y.surplusSum += surplus;
+                y.income = incomeM;
+                y.expense = expenseM;
+                y.endBalance = Math.max(0, balance);
+            }
+
+            years.forEach(y => {
+                y.cashAfter = y.surplusSum / 12;
+                y.dti = y.income > 0 ? y.pmt / y.income * 100 : Infinity;
+            });
+        }
+
+        const totalInterest = years.reduce((s, y) => s + y.interest, 0);
+        const totalPaid = years.reduce((s, y) => s + y.pay, 0);
+        const totalPrepay = totalLump;
+        const pmtFixed = years.length ? years[0].pmt : 0;
+        const floatYear = years.find(y => !y.isFixed);
+        const pmtFloat = floatYear ? floatYear.pmt : null;
+        const negativeYears = years.filter(y => y.cashAfter < 0).length;
+        const maxDti = years.length ? Math.max(...years.map(y => y.dti)) : 0;
+        const payoffRow = schedule.find(row => row.balance <= 0.5);
+        const realTerm = payoffRow ? payoffRow.m : p.term;
+
+        return {
+            monthlySave, accumulated, fundsAtBuy, availableForDown, fees, need,
+            ownUsed, loanNeeded, maxLoan, loan, shortfall,
+            schedule, years, totalInterest, totalPaid, totalPrepay,
+            firstLump, firstLumpYear,
+            pmtFixed, pmtFloat, negativeYears, maxDti, realTerm
+        };
+    }
+
+    function renderStats(p, r) {
+        document.getElementById("statLoan").textContent = fmtShort(r.loan);
+        document.getElementById("statLoanSub").textContent =
+            r.shortfall > 0 ? `Thiếu ${fmtShort(r.shortfall)} (vượt LTV ${p.ltv}%)` :
+            r.loan === 0 ? "Không cần vay" : `Tối đa ${fmtShort(r.maxLoan)} theo LTV ${p.ltv}%`;
+
+        document.getElementById("statOwn").textContent = fmtShort(r.ownUsed);
+        document.getElementById("statOwnSub").textContent = `Tổng nguồn tiền: ${fmtShort(r.fundsAtBuy)}`;
+
+        document.getElementById("statPmt1").textContent = r.loan > 0 ? fmtShort(r.pmtFixed) : "—";
+        document.getElementById("statPmt1Sub").textContent = r.loan > 0 ? `Trong ${monthsToYears(p.fixedYears * 12)} đầu, lãi ${fmtPct(p.rateFixed)}` : "";
+
+        document.getElementById("statPmt2").textContent = r.pmtFloat !== null ? fmtShort(r.pmtFloat) : "—";
+        document.getElementById("statPmt2Sub").textContent = r.pmtFloat !== null
+            ? `Từ năm ${p.fixedYears + 1}, lãi ${fmtPct(r.years.find(y => !y.isFixed).rate)}`
+            : "Không có giai đoạn thả nổi";
+
+        document.getElementById("statInterest").textContent = fmtShort(r.totalInterest);
+        document.getElementById("statInterestSub").textContent = r.loan > 0 ? `Chiếm ${fmtPct(r.totalInterest / r.loan * 100)} số vay gốc` : "";
+
+        document.getElementById("statTotal").textContent = fmtShort(r.totalPaid);
+        document.getElementById("statTotalSub").textContent = r.loan > 0
+            ? `Trả hết sau ${monthsToYears(Math.ceil(r.realTerm))}${r.realTerm < p.term ? " (nhờ trả thêm gốc)" : ""}`
+            : "";
+    }
+
+    function renderFeasibility(p, r) {
+        const box = document.getElementById("feasibility");
+        const issues = [];
+        let level = "safe";
+
+        if (r.monthlySave < 0) {
+            issues.push("Chi tiêu lớn hơn thu nhập, không có khoản tích lũy hàng tháng.");
+            level = "warning";
+        }
+        if (r.shortfall > 0) {
+            issues.push(`Thiếu ${fmt(r.shortfall)} so với hạn mức vay tối đa. Cần tăng tiền tự có hoặc giảm giá nhà.`);
+            level = "danger";
+        }
+        if (r.negativeYears > 0) {
+            issues.push(`Có ${r.negativeYears} năm số dư âm (thu nhập không đủ chi tiêu và trả nợ).`);
+            level = "danger";
+        }
+        if (r.loan > 0 && r.maxDti > p.dtiMax) {
+            issues.push(`Tỷ lệ trả nợ cao nhất ${fmtPct(r.maxDti)} thu nhập, vượt ngưỡng ${fmtPct(p.dtiMax)}.`);
+            if (level !== "danger") level = "warning";
+        }
+
+        box.className = `feasibility-banner ${level}`;
+        if (r.loan === 0 && issues.length === 0) {
+            box.innerHTML = `<div>✓ Đủ tiền mua nhà, không cần vay.</div>`;
+        } else if (issues.length === 0) {
+            box.innerHTML = `<div>✓ Kế hoạch khả thi. Tỷ lệ trả nợ cao nhất ${fmtPct(r.maxDti)} thu nhập, số dư luôn dương.</div>`;
+        } else {
+            box.innerHTML = `<div>${level === "danger" ? "⚠ Kế hoạch chưa khả thi" : "! Cần lưu ý"}<ul>${issues.map(i => `<li>${i}</li>`).join("")}</ul></div>`;
+        }
+    }
+
+    function renderBudget(p, r) {
+        const y1 = r.years[0];
+        const items = [
+            ["Tiền sẵn có hiện tại", fmtShort(p.savings), "", false],
+            ["Tích lũy hàng tháng", fmtShort(r.monthlySave), "thu nhập − chi tiêu", r.monthlySave < 0],
+            [`Tổng tích lũy (${monthsToYears(p.accumMonths)})`, fmtShort(r.accumulated), `${p.accumMonths} tháng`, r.accumulated < 0],
+            ["Quỹ dự phòng giữ lại", fmtShort(p.reserve), "", false],
+            ["Phí & thuế giao dịch", fmtShort(r.fees), `${p.fee}% giá nhà`, false],
+            ["Tổng cần chi cho nhà", fmtShort(r.need), "giá nhà + phí", false],
+            ["Tiền có thể dùng", fmtShort(r.availableForDown), "sau khi trừ dự phòng", false],
+            ["Số dư năm 1 / tháng", y1 ? fmtShort(y1.cashAfter) : "—", "sau chi tiêu & trả ngân hàng", y1 && y1.cashAfter < 0],
+            [`Trả gốc lần đầu (năm ${r.firstLumpYear || p.prepayStart + 1})`, r.firstLump ? fmtShort(r.firstLump) : "—", `sau ${p.prepayStart} năm tích lũy`, false],
+            ["Tổng trả thêm vào gốc", fmtShort(r.totalPrepay), `mỗi ${p.prepayInterval} năm, từ năm ${p.prepayStart + 1}`, false]
+        ];
+        document.getElementById("budgetGrid").innerHTML = items.map(([label, val, sub, neg]) =>
+            `<div class="budget-box"><div class="budget-label">${label}</div><div class="budget-val ${neg ? "neg" : ""}">${val}</div>${sub ? `<div class="budget-sub">${sub}</div>` : ""}</div>`
+        ).join("");
+    }
+
+    function renderTable(p, r) {
+        const head = document.getElementById("tableHead");
+        const body = document.getElementById("tableBody");
+
+        if (r.loan === 0) {
+            head.innerHTML = "";
+            body.innerHTML = `<tr><td class="empty-row" colspan="10">Không có khoản vay nào được tạo ra.</td></tr>`;
+            return;
+        }
+
+        if (currentView === "year") {
+            head.innerHTML = `<tr><th>Năm</th><th>Lãi suất</th><th>Trả ngân hàng / tháng</th><th>Số dư TB / tháng</th><th>Trả gốc thêm</th><th>Tổng trả / năm</th><th>Gốc</th><th>Lãi</th><th>Dư nợ cuối năm</th><th>Trả nợ / thu nhập</th></tr>`;
+            body.innerHTML = r.years.map(y => `
+                <tr class="${y.isFixed ? "" : "row-float"} ${y.prepay > 0 ? "row-prepay" : ""} ${y.cashAfter < 0 ? "row-negative" : ""} ${y.dti > p.dtiMax ? "row-high" : ""}">
+                    <td><span class="badge ${y.isFixed ? "badge-fixed" : "badge-float"}">Năm ${y.year}</span></td>
+                    <td>${fmtPct(y.rate)}</td>
+                    <td>${fmt(y.pmt)}</td>
+                    <td class="surplus">${fmt(y.cashAfter)}</td>
+                    <td class="prepay">${y.prepay > 0 ? fmt(y.prepay) : "—"}</td>
+                    <td>${fmt(y.pay)}</td>
+                    <td>${fmt(y.principal)}</td>
+                    <td>${fmt(y.interest)}</td>
+                    <td>${fmt(y.endBalance)}</td>
+                    <td class="dti">${fmtPct(y.dti)}</td>
+                </tr>`).join("");
+        } else {
+            head.innerHTML = `<tr><th>Tháng</th><th>Lãi suất</th><th>Thu nhập</th><th>Chi tiêu</th><th>Trả ngân hàng</th><th>Số dư</th><th>Trả gốc thêm</th><th>Quỹ chờ trả gốc</th><th>Dư nợ</th><th>Trả nợ / thu nhập</th></tr>`;
+            body.innerHTML = r.schedule.map(row => `
+                <tr class="${row.isFixed ? "" : "row-float"} ${row.prepay > 0 ? "row-prepay" : ""} ${row.surplus < 0 ? "row-negative" : ""} ${row.dti > p.dtiMax ? "row-high" : ""}">
+                    <td>Tháng ${row.m}</td>
+                    <td>${fmtPct(row.rate)}</td>
+                    <td>${fmt(row.income)}</td>
+                    <td>${fmt(row.expense)}</td>
+                    <td>${fmt(row.regPay)}</td>
+                    <td class="surplus">${fmt(row.surplus)}</td>
+                    <td class="prepay">${row.prepay > 0 ? fmt(row.prepay) : "—"}</td>
+                    <td>${row.pool > 0 ? fmt(row.pool) : "—"}</td>
+                    <td>${fmt(row.balance)}</td>
+                    <td class="dti">${fmtPct(row.dti)}</td>
+                </tr>`).join("");
+        }
+    }
+
+    // Dòng gợi ý quy đổi dưới mỗi ô
+    function renderHints(p) {
+        const set = (id, text) => document.getElementById("hint-" + id).textContent = text;
+        set("price", `≈ ${fmtShort(p.price)}`);
+        set("savings", `≈ ${fmtShort(p.savings)}`);
+        set("accumMonths", `${p.accumMonths} tháng = ${monthsToYears(p.accumMonths)}`);
+        set("reserve", `≈ ${fmtShort(p.reserve)}`);
+        set("income", `≈ ${fmtShort(p.income)} / tháng · ${fmtShort(p.income * 12)} / năm`);
+        set("expense", `≈ ${fmtShort(p.expense)} / tháng · ${fmtShort(p.expense * 12)} / năm`);
+        set("incGrowth", `Sau 10 năm thu nhập ≈ ${fmtShort(p.income * Math.pow(1 + p.incGrowth / 100, 10))} / tháng`);
+        set("expGrowth", `Sau 10 năm chi tiêu ≈ ${fmtShort(p.expense * Math.pow(1 + p.expGrowth / 100, 10))} / tháng`);
+        set("fee", `≈ ${fmtShort(p.price * p.fee / 100)} phí giao dịch`);
+        set("ltv", `Vay tối đa ≈ ${fmtShort(p.price * p.ltv / 100)}`);
+        set("term", `${p.term} tháng = ${monthsToYears(p.term)}`);
+        set("rateFixed", `≈ ${num2(p.rateFixed / 12)}% / tháng`);
+        set("fixedYears", `${p.fixedYears} năm = ${p.fixedYears * 12} tháng`);
+        set("rateFloat", `≈ ${num2(p.rateFloat / 12)}% / tháng`);
+        set("drift", `Sau 5 năm thả nổi, lãi ≈ ${num2(p.rateFloat + p.drift * 5)}%/năm`);
+        set("prepayStart", `Đợt đầu vào đầu năm ${p.prepayStart + 1} (sau ${p.prepayStart} năm)`);
+        const k = p.prepayInterval, s = p.prepayStart + 1;
+        set("prepayInterval", `Các đợt tiếp theo: đầu năm ${s + k}, ${s + 2 * k}, ${s + 3 * k}...`);
+        set("prepayRatio", `Dư 10 triệu/tháng → ${words(10e6 * p.prepayRatio / 100)}/tháng vào quỹ trả gốc`);
+        set("dtiMax", `≈ ${fmtShort(p.income * p.dtiMax / 100)} / tháng`);
+    }
+
+    function update() {
+        const p = readInputs();
+        const r = compute(p);
+        lastResult = { p, r };
+        renderHints(p);
+        renderStats(p, r);
+        renderFeasibility(p, r);
+        renderBudget(p, r);
+        renderTable(p, r);
+    }
+
+    // --- Events ---
+    INPUT_IDS.forEach(id => document.getElementById(id).addEventListener("input", update));
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+        setDefaults();
+        update();
+    });
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+            document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            currentView = btn.dataset.view;
+            if (lastResult) renderTable(lastResult.p, lastResult.r);
+        });
+    });
+
+    setDefaults();
+    update();
+</script>
+</body>
+</html>
